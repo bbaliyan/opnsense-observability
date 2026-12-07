@@ -18,6 +18,8 @@ spec:
       labels:
         {{- include "opnsense-observability.selectorLabels" . | nindent 8 }}
         app.kubernetes.io/component: clickhouse
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/clickhouse/configmap.yaml") . | sha256sum }}
     spec:
       securityContext:
         runAsNonRoot: true
@@ -45,6 +47,9 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /var/lib/clickhouse
+            - name: config
+              mountPath: /etc/clickhouse-server/config.d/system-logs.xml
+              subPath: system-logs.xml
           readinessProbe:
             httpGet:
               path: /ping
@@ -59,6 +64,10 @@ spec:
             periodSeconds: 30
           resources:
             {{- toYaml .Values.akvorado.clickhouse.resources | nindent 12 }}
+      volumes:
+        - name: config
+          configMap:
+            name: {{ include "opnsense-observability.fullname" . }}-clickhouse
   volumeClaimTemplates:
     - metadata:
         name: data

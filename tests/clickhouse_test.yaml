@@ -2,6 +2,7 @@ suite: clickhouse statefulset and service
 templates:
   - clickhouse/statefulset.yaml
   - clickhouse/service.yaml
+  - clickhouse/configmap.yaml
 set:
   akvorado.enabled: true
 tests:
@@ -37,3 +38,12 @@ tests:
       - equal:
           path: spec.ports[1].port
           value: 8123
+  - it: turns off the ClickHouse system logs
+    template: clickhouse/configmap.yaml
+    asserts:
+      - matchRegex:
+          path: data["system-logs.xml"]
+          pattern: <text_log remove="1"/>
+      - matchRegex:
+          path: data["system-logs.xml"]
+          pattern: <query_log remove="1"/>
