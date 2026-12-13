@@ -1,6 +1,6 @@
 dependencies:
 - name: redpanda
   repository: https://charts.redpanda.com
-  version: 26.3.1
-digest: sha256:2327a2fab300464263bb0c00bcf2a709d9e8424198122c83af3d6a8080efa98c
-generated: "2026-11-21T18:58:33.08158974Z"
+  version: 26.3.2
+digest: sha256:6f49c3e55122a7a7e0191686571906f1d591d6b5fa9b0e7118e42034d0bbe759
+generated: "2026-12-13T05:56:54.754233628Z"
